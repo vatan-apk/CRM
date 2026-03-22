@@ -1,0 +1,40 @@
+<% layout("Layouts/boilerplate") %>
+
+<div style="min-height: 80vh; display:flex; justify-content:center; align-items:center;">
+
+  <div class="container" style="max-width: 600px;">
+    
+    <h3 class="mb-4 text-center">Edit Lead</h3>
+
+    <form action="/leads/update/<%= lead._id %>?_method=PUT" method="post">
+      
+      <div class="mb-3">
+        <label>Name</label>
+        <input type="text" name="name" value="<%= lead.name %>" class="form-control">
+      </div>
+
+      <div class="mb-3">
+        <label>Email</label>
+        <input type="email" name="email" value="<%= lead.email %>" class="form-control">
+      </div>
+
+      <div class="mb-3">
+        <label>Phone</label>
+        <input type="text" name="phone" value="<%= lead.phone %>" class="form-control">
+      </div>
+
+      <div class="mb-3">
+        <label>Status</label>
+        <select name="status" class="form-select">
+          <option value="new" <%= lead.status === "new" ? "selected" : "" %>>New</option>
+          <option value="contacted" <%= lead.status === "contacted" ? "selected" : "" %>>Contacted</option>
+          <option value="closed" <%= lead.status === "closed" ? "selected" : "" %>>Closed</option>
+        </select>
+      </div>
+
+      <button class="btn btn-primary w-100">Update</button>
+    </form>
+
+  </div>
+
+</div>

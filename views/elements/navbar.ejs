@@ -1,0 +1,18 @@
+<nav class="navbar bg-body-tertiary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/">
+      <p width="30" height="24" class="d-inline-block align-text-top para"><i class="fa-brands fa-sellsy"></i></p>
+      CRM
+    </a>
+    <div class="d-flex ms-auto gap-2">
+      <% if(user) { %>
+        <a style="color: black;" href="/logout"><button class="btn btn-danger">Logout</button></a>
+        <% }  else{ %>
+          <a href="/signup"><button class="btn btn-dark ms-auto ">SignUp</button></a> 
+   <a href="/Login"><button class="btn btn-danger">Login</button></a> 
+       <% } %> 
+  </div>
+   
+  </div>
+</nav>
+      <!-- <img src="" alt="Logo" width="30" height="24" class="d-inline-block align-text-top"> -->
